@@ -342,3 +342,21 @@ article.feasibility{--wash:#f6f3ff}
 .feasibility .plate:not(.sequence){max-width:630px;margin-inline:auto}
 @media(max-width:850px){.cs-axes{grid-template-columns:1fr;gap:22px}.primer h3{font-size:21px}}
 @media(max-width:620px){.primer-link{margin:-6px 0 24px}.primer p{font-size:16px}.primer-link .link{font-size:14px}}
+
+.gesture-score{display:inline-flex;align-items:center;gap:12px;font-weight:600;color:#075f59}
+.gesture-track{display:inline-block;width:clamp(60px,14vw,145px);background:#e5eeef;height:8px;border-radius:4px;overflow:hidden}
+.gesture-track i{display:block;height:100%;background:var(--accent);border-radius:inherit}
+.gesture-example{background:var(--wash);padding:22px;border-radius:10px}
+.gesture-example>div{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:16px;font-size:14px}
+.gesture-example>div+div,.gesture-example figcaption{margin-top:12px}
+.gesture-bins{display:grid;grid-template-columns:repeat(20,1fr);gap:3px}
+.gesture-bins i{height:20px;background:#c5dedb;border-radius:2px}
+.gesture-bins .peak{background:var(--accent)}
+@media(max-width:620px){
+ .gesture-score{flex-direction:column-reverse;gap:3px}
+ .gesture-track{width:68px;height:5px}
+ .gesture-example{padding:14px}
+ .gesture-example>div{gap:8px;font-size:12px}
+ .gesture-bins{gap:2px}
+ .weekly .cite{overflow-wrap:anywhere}
+}
