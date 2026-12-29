@@ -1,0 +1,36 @@
+const weekFigures={timing:[2018,1035],range:[2018,1035],complex:[1781,2025],double:[1599,996]};
+function weeklyReport(){
+ const chart=(key,n,en,zh)=>plate(key,n,en,zh,weekFigures[key],t('Fig. ','图 '));
+ const section=(n,en,zh,content)=>`<section class="week-section"><div class="label">${n}</div><h2>${t(en,zh)}</h2>${content}</section>`;
+ const table=(headers,rows,caption)=>`<figure class="week-data"><table><thead><tr>${headers.map(v=>`<th scope="col">${v}</th>`).join('')}</tr></thead><tbody>${rows.map(([name,...cells])=>`<tr><th scope="row">${name}</th>${cells.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table><figcaption>${caption}</figcaption></figure>`;
+ const groups=[
+ [t('Push','推'),[1,1,1,1,1]],
+ [t('Pull','拉'),[-1,-1,-1,-1,-1]],
+ [t('Left to right','左 → 右'),[-1,-1,-1,1,1]],
+ [t('Right to left','右 → 左'),[1,1,1,1,1]]];
+ const signs=table([t('Motion','动作'),1,2,3,4,5],groups.map(([label,vals])=>[label,...vals.map(x=>`<span class="sign ${x>0?'positive':'negative'}">${x>0?'+':'−'}</span>`)]),
+ t('Sign of mean signed rotation across tones in raw I/Q (H), by repetition. Both original analyses agree on these signs. The symbols show neither magnitude nor a classification score.','每列对应一次重复。对原始 I/Q（H）逐频点计算有符号旋向，再等权平均取正负号。两份初版分析在这些符号上一致。符号不表示强度或识别得分。'));
+ return `<div class="weekly">${section('01', 'Separate rhythm from direction','把节奏和方向分开看',
+ p('The earlier nine-gesture recordings mixed changes in duration, direction and motion. For the new session we kept the hand on one side of the radio link and repeated each of seven gestures five times. Each group asks a different question.','早期九类手势同时改变了动作时长、方向和运动方式。这次让手始终位于两台设备连线的同一侧，七类动作各做五次，共 35 次。我们把问题拆成两组。')+
+ `<div class="contrast"><div><b>${t('Timing · 3 patterns','时间结构 · 三类')}</b>${p('One round trip, one with a pause, then two in succession. Can we see the pause and the extra reversal?','一次推拉、推停拉、连续两次推拉。能否看见中间的停顿和多出来的折返？')}</div><div><b>${t('Direction · 4 movements','方向 · 四类')}</b>${p('Push, pull and two opposite swipes. Does reversing a movement also reverse the rotation of the signal?','单推、单拉、从左向右和从右向左。动作反过来，复信号的旋向也会反过来吗？')}</div></div>`+
+ rowLink('motion/gestures',t('Earlier nine-gesture comparison','回看前一批九类手势的滤波对照')))}
+ ${section('02','The pause shows up in time','停顿在时间轴上留下了什么？',
+ chart('timing','1','Time runs horizontally and Doppler frequency vertically. Read the first three panels from left to right for one trip, a paused trip and two trips. The fourth is a push. The lower row shows a pull and the two swipes.','横轴为时间，纵轴为多普勒频率。上排依次是一次推拉、推停拉、连续两次推拉、推。下排是拉、左到右和右到左。')+
+ p('In the second panel the bright band comes back toward zero between the two movements. In the third it alternates twice. But the three groups also had very different median durations of 6.18, 10.38 and 15.01 seconds. The durations did not overlap, and the pauses had no independent time labels. A longer trial alone could give away the gesture.','第二格中，两段运动之间的亮带回到零频附近。第三格中，亮带出现两组交替起伏。但三类动作的时长中位数分别为 6.18、10.38 和 15.01 秒，时长范围互不重叠。仅凭动作长短就可能区分这批样本，而且停顿起止没有独立标注。')+
+ more('Compare the same trials in range and Doppler','切换视角，查看同一组动作的距离–多普勒图',chart('range','2','Here the horizontal axis is Doppler frequency and the vertical axis is range. Near the main range lobe, the push and pull lean toward opposite sides of zero. This view combines the whole interval and loses the order of events.','横轴改为多普勒频率，纵轴为距离。距离主瓣附近，推与拉的能量分别偏向零频两侧。整段汇总后，动作发生的先后顺序就看不到了。'))+
+ `<small>${t('Both galleries show repetition 3 of 5 with an extra half-second on each side. Panels use individual peak scales. Window boundaries and gaps can affect the spectra.','两张图集都取每类第 3 次重复，动作前后各多取 0.5 秒，每格按自身峰值归一化。截窗和缺测都可能影响频谱。')}</small>`)}
+ ${section('03','Push and pull have opposite signs','推和拉的旋向符号相反',
+ signs+
+ p('All five pushes were positive and all five pulls negative. The left-to-right swipe changed sign across repeats. A right-to-left swipe also gave five positive signs, just like a push. Sign alone cannot identify the gesture.','5 次推均为正，5 次拉均为负。左到右的横划出现了两种符号，右到左则与推一样，5 次全为正。可见仅凭正负号还无法确定是哪种动作。')+
+ p('These signs refer to rotation in the measured I/Q plane. The two analyses use different rules at action boundaries and produce slightly different scores. Neither the I/Q convention nor the physical direction has been calibrated.','这些正负号描述的是 I/Q 平面上的旋转。两条分析流程在动作边界取帧的规则不同，所得数值略有差异。I/Q 符号与真实运动方向之间的关系仍待标定。')+
+ more('Inspect the I/Q trajectories','展开七类动作的 I/Q 轨迹',chart('complex','3','The columns show raw I/Q (H), trial mean subtraction (M), a shared static reference for the recording (Z_file) and frame differences (D). Green marks the start. Selected frequencies can differ by column. Loops alone cannot establish a phase winding or count amplitude peaks.','从左到右是原始观测 H、减去本次动作均值 M、减去同一文件共用静态参考 Z_file、相邻帧复差分 D。绿色标记起点。各列可能选取不同频点，不能靠目测圈数确定累计相位或幅值峰数。')))}
+ ${section('04','How much depends on the origin?','换一个原点，幅相占比会变吗？',
+ p('The squared distance between adjacent complex samples splits into a radial term and an angular term weighted by both amplitudes. At the raw origin, the angular shares for one trip, a paused trip and two trips were 81.6%, 79.2% and 61.3% respectively. These are medians across five trials after averaging tone shares equally.','把相邻两个复数样本间的距离平方拆成径向项和角向项。角向项也受两帧幅值影响。以原始零点为参考，一次推拉、推停拉、连续两次推拉的角向占比分别为 81.6%、79.2% 和 61.3%。先对各频点的占比等权平均，再取五次重复的中位数。')+
+ chart('double','4','Two successive round trips. Blue shows the radial component and orange the angular component. The right column rescales elapsed time to progress. The vertical scales differ.','连续两次推拉。蓝色为径向项，橙色为角向项。左列按秒显示，右列按动作进度对齐。上下两行纵轴刻度不同。')+
+ p('For a push, changing the origin from raw zero to the recording’s static reference raised the median radial share from 10.6% to 42.0%. Translating both points preserves their distance but changes how much of the step looks radial. A larger angular share cannot tell us whether phase improves recognition.','以单推为例，从原始零点改用文件静态参考后，径向占比中位数从 10.6% 升至 42.0%。平移原点不改变两点间距离，却改变了其中有多少看起来沿径向运动。角向占比更大，不能推出相位对识别更有用。'))}
+ ${section('05','Frame rate and frequency coverage','帧率和频点覆盖要分开看',
+ p('The seven gesture files ran at about 33.3 frames per second, with a median frame interval of 30 ms. A given frequency was present in roughly 71% of frames. The table below uses separate recordings to compare acquisition settings.','本批七份动作记录约为每秒 33.3 帧，帧间隔中位数为 30 毫秒。单个频点的出现率中位数约为 71%。下表另取历史记录，对照几种采集配置。')+
+ table([t('Recording','历史记录'),t('Frames/s','帧/秒'),t('Tones/frame¹','频点/帧¹'),t('Full frames','满 72 频点帧占比')],[[t('IPT · 1 file','IPT · 1 份'),'33.31','51','0%'],[t('CS · 3 plate files','CS 金属板 · 3 份'),'1.79–1.82','63–64','10.3–21.3%'],[t('CS · 12 belt files','CS 呼吸带 · 12 份'),'2.40','72','81.9%']],t('¹ Median valid tones per frame. The plate row gives ranges across three files. The belt row gives medians across 12 recordings with updated host software.','¹ 每帧有效频点数取中位数。金属板组列出三份文件的范围。呼吸带组使用更新后的上位机协议，列出十二份记录的中位数。'))+
+ p('The IPT recording sampled more frequently but covered fewer frequencies per frame. The equipment and software configurations differed. These observations do not establish an IPT limit of 51 tones or a universal frame rate for either mode.','这些记录中，IPT 帧间隔更短，每帧覆盖的频点更少。采集配置并不相同，不能把 51 个频点写成 IPT 的上限，也不能把这些帧率当成协议规定的固定值。'))}
+ </div>`;
+}
