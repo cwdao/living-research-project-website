@@ -90,7 +90,7 @@ function motion(){
  ['limits','Open questions','研究边界','Can we infer direction?','能从中判断运动方向吗？',
  p('These measurements give us two ways to inspect an event. Mean subtraction retains more of its duration. Frame differences highlight abrupt changes. So far the images support a comparison of timing and texture. We have no cross-day recognition score.','目前得到两种互补的观察方式。减均值便于看动作持续的过程，帧间差分突出突变。现阶段图像支持对时序和形态的比较，尚无跨日识别准确率。')+
  p('In a separate set of 35 trials across seven gestures we examined whether the complex signal rotates in opposite directions for a push and a pull. We first need to match action boundaries, exclude pairs that cross gaps and calibrate the sign against known motion. Until then we cannot assign a physical direction to a rotation.','另一批数据包含七类手势、共 35 次试验。我们检查推与拉时复信号的旋向是否相反。还需统一动作起止边界、排除跨缺口的帧对，并用已知运动方向标定正负号。在此之前，无法由旋向判断实际运动方向。')+
- rowLink('updates/'+latestReport.id,t('Read the seven-gesture weekly review','阅读七类手势实验周报'))]
+ rowLink('updates/2026-12-23',t('Read the seven-gesture weekly review','阅读七类手势实验周报'))]
  ]);
 }
 function setupFigures(){

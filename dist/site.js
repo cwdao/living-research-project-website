@@ -1,6 +1,6 @@
 'use strict';
 const $ = selector => document.querySelector(selector);
-const pages={home:['Overview','概览'],feasibility:['Feasibility','感知可行性'],respiration:['Respiration','呼吸监测'],motion:['Motion','动作感知'],timeline:['Timeline','研究历程'],updates:['Weekly review','最新周报'],related:['Related work','相关工作']};
+const pages={home:['Overview','概览'],feasibility:['Feasibility','感知可行性'],respiration:['Respiration','呼吸监测'],motion:['Motion','动作感知'],timeline:['Timeline','研究历程'],updates:['Weekly reports','周报'],related:['Related work','相关工作']};
 const topics={feasibility:['Sensing feasibility','无线感知可行性'],respiration:['Respiration monitoring','呼吸监测'],motion:['Motion sensing','动作感知']};
 let lang=location.hash.startsWith('#zh/')?1:0;
 let page, entry, gesture=0;
@@ -48,18 +48,17 @@ function home(){
  <h1>BLE Sensing</h1>
  <p>${t('Can Bluetooth Low Energy signals reveal the rhythm of a breath or the motion of a hand?','从呼吸的微小起伏到手部的连续动作，低功耗蓝牙信号能告诉我们什么？')}</p>
  <div class="actions"><a class="primary" href="${href('home/topics')}">${t('Explore research','浏览研究专题')} ${arrow('down')}</a>
- <a class="link" href="${href('updates/'+latestReport.id)}">${t('Latest review','最新周报')} ${arrow('diag')}</a></div>
+ <a class="link" href="${href('updates')}">${t('Weekly reports','查看周报')} ${arrow('diag')}</a></div>
  </div><img class="cover" src="assets/field.png" width="1536" height="1024" alt="${t('Concept illustration of a person and a radio wave, not measured data','人体与无线电波的概念插画，非实测数据')}"></section>
  <section id="topics" class="block">
  <div class="heading"><h2>${t('Research topics','研究专题')}</h2>${rowLink('timeline',t('Research timeline','研究历程'))}</div>
  <div class="grid">${Object.keys(topics).map(card).join('')}</div>
  </section>
  ${csPrimer()}
- <section class="block"><div class="heading"><h2>${tr(latestReport.week)}</h2></div>${reportRow()}</section></div>`;
+ <section class="block"><div class="heading"><h2>${t('Recent reports','近期周报')}</h2>${rowLink('updates',t('All reports','全部周报'))}</div>${reports.slice(0,3).map(reportRow).join('')}</section></div>`;
 }
-function reportRow(){
- const e=latestReport;
- return `<a class="row" href="${href('updates/'+e.id)}"><time datetime="${e.id}">${date(e.id)}</time><span class="category ${e.topic}">${tr(pages[e.topic])}</span><strong>${tr(e.title)}</strong>${arrow('diag')}</a>`;
+function reportRow(e){
+ return `<a class="row" href="${href('updates/'+e.id)}"><time datetime="${e.id}">${tr(e.week)}</time><span class="category ${e.topic}">${tr(pages[e.topic])}</span><strong>${tr(e.title)}</strong>${arrow('diag')}</a>`;
 }
 const title=(name,heading,desc)=>`<div class="chapter">${label(name)}<h1>${heading}</h1><p>${desc}</p></div>`;
 const paragraph=s=>'<p>'+s+'</p>';
@@ -71,7 +70,7 @@ function study(key){
  t('Can two stationary Bluetooth devices recover both the rate and the shape of a breath? BreatheCS uses the differences between 72 radio frequencies to do both.','两台固定的蓝牙设备，能否既测出每分钟呼吸几次，又描出每一次呼吸的起伏？BreatheCS 从 72 个频点之间的差异入手。'))}
  ${m?motion():primerLink()+respiration()}
  ${relatedStrip(key)}
- <section class="block"><div class="heading"><h2>${t('Further reading','延伸阅读')}</h2>${rowLink(other,tr(topics[other]))}</div>${latestReport.topic===key?reportRow():''}</section></article>`;
+ <section class="block"><div class="heading"><h2>${t('Further reading','延伸阅读')}</h2>${rowLink(other,tr(topics[other]))}</div>${reports.filter(e=>e.topic===key).slice(0,3).map(reportRow).join('')}</section></article>`;
 }
 const gestures=[['Push','推'],['Pull','拉'],['Swipe right','向右横划'],['Swipe left','向左横划'],['Clap','拍手'],['Counterclockwise circle','逆时针画圈'],['Clockwise circle','顺时针画圈'],['Upward Z','从下向上画 Z'],['Downward Z','从上向下画 Z']];
 function frame(){
@@ -88,7 +87,7 @@ function gestureGallery(){
  paragraph(t('The comparison covers nine gestures and 45 repetitions from one participant in one session. Each row shows the middle repetition in recording order (the later of two for an even count). Compare timing and texture only. The colors cannot tell us which panel has more energy.','这组对照来自同一人同一次采集的九类手势，共 45 次。每行展示按采集顺序居中的一次，偶数时取中间靠后的一次。由于每格单独归一化，只能比较时间和形态，无法借助颜色比较两格能量大小。'));
 }
 function timeline(){
- const e=latestReport;
+ const e=reports.find(report=>report.topic==='motion');
  return `<article class="wrap">${title(t('Research timeline','研究历程'),t('From presence to breathing and gestures','从人体存在到呼吸与手势'),t('We first tested whether a person changes a Bluetooth channel. Then we followed a repeating breath. We now ask how much of a single gesture survives in the signal.','我们先验证人换个站位能否引起可见的信道变化，再从微弱的起伏中恢复呼吸节律。现在，我们想看清一次手势从开始到结束的过程。'))}
  <div class="history">${firstEvent()}
  <section class="event respiration"><div><span class="category">BreatheCS</span></div><div><h2><a href="${href('respiration')}">${tr(topics.respiration)} ${arrow('diag')}</a></h2>${p('Can a Bluetooth link track the shape of a breath as well as its rate?','除了每分钟呼吸几次，蓝牙链路还能描出每次呼吸的起伏吗？')}</div></section>
@@ -96,11 +95,13 @@ function timeline(){
  <div><h2><a href="${href('updates/'+e.id)}">${tr(e.title)} ${arrow('diag')}</a></h2><p>${tr(e.note)}</p></div></section></div></article>`;
 }
 function updates(){
- const e=latestReport;
- return `<article class="wrap reading ${e.topic} report"><a class="link" href="${href('home')}">${arrow('left')} ${tr(pages.home)}</a>
- ${title(tr(e.week)+' · '+tr(topics[e.topic]),tr(e.title),tr(e.note))}
- ${weeklyReport()}
- <div class="sources">${readingLink('widar',t('Doppler and direction','多普勒与方向'))}${readingLink('amphase',t('Amplitude and phase','幅值与相位'))}${readingLink('sampling',t('Sampling rate','采样率'))}</div>
+ const e=reports.find(report=>report.id===entry);
+ if(!e)return `<article class="wrap archive">
+ ${title(t('Research journal','研究进展'),tr(pages.updates),t('Select a week to read the findings, figures and next steps.','选择一期周报，查看实验观察、图表和下一步计划。'))}
+ <div class="report-list">${reports.map(reportRow).join('')}</div></article>`;
+ return `<article class="wrap reading ${e.topic} report"><a class="link" href="${href('updates')}">${arrow('left')} ${t('All weekly reports','返回周报列表')}</a>
+ ${title(t('Weekly report · ','周报 · ')+tr(e.week)+' · '+tr(topics[e.topic]),tr(e.title),tr(e.note))}
+ ${e.render()}
  <h2>${t('Next step','下一步')}</h2><p>${tr(e.next)}</p>${rowLink(e.topic,tr(topics[e.topic]))}</article>`;
 }
 function render(){
@@ -108,7 +109,6 @@ function render(){
  const switching=lang!==(locale==='zh'?1:0)&&page===route;
  const scroll=window.scrollY;
  lang=locale==='zh'?1:0; page=Object.hasOwn(pages,route)?route:'home';entry=slug;
- if(page==='updates' && slug!==latestReport.id)history.replaceState(null,'',href('updates/'+latestReport.id));
  document.documentElement.lang=t('en','zh-CN');
  $('#skip').textContent=t('Skip to content','跳到正文');
  header();

@@ -1,5 +1,5 @@
 const weekFigures={timing:[2018,1035],range:[2018,1035],complex:[1781,2025],double:[1599,996]};
-function weeklyReport(){
+function decemberGestures(){
  const chart=(key,n,en,zh)=>plate(key,n,en,zh,weekFigures[key],t('Fig. ','图 '));
  const section=(n,en,zh,content)=>`<section class="week-section"><div class="label">${n}</div><h2>${t(en,zh)}</h2>${content}</section>`;
  const table=(headers,rows,caption)=>`<figure class="week-data"><table><thead><tr>${headers.map(v=>`<th scope="col">${v}</th>`).join('')}</tr></thead><tbody>${rows.map(([name,...cells])=>`<tr><th scope="row">${name}</th>${cells.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table><figcaption>${caption}</figcaption></figure>`;
@@ -32,5 +32,6 @@ function weeklyReport(){
  p('The seven gesture files ran at about 33.3 frames per second, with a median frame interval of 30 ms. A given frequency was present in roughly 71% of frames. The table below uses separate recordings to compare acquisition settings.','本批七份动作记录约为每秒 33.3 帧，帧间隔中位数为 30 毫秒。单个频点的出现率中位数约为 71%。下表另取历史记录，对照几种采集配置。')+
  table([t('Recording','历史记录'),t('Frames/s','帧/秒'),t('Tones/frame¹','频点/帧¹'),t('Full frames','满 72 频点帧占比')],[[t('IPT · 1 file','IPT · 1 份'),'33.31','51','0%'],[t('CS · 3 plate files','CS 金属板 · 3 份'),'1.79–1.82','63–64','10.3–21.3%'],[t('CS · 12 belt files','CS 呼吸带 · 12 份'),'2.40','72','81.9%']],t('¹ Median valid tones per frame. The plate row gives ranges across three files. The belt row gives medians across 12 recordings with updated host software.','¹ 每帧有效频点数取中位数。金属板组列出三份文件的范围。呼吸带组使用更新后的上位机协议，列出十二份记录的中位数。'))+
  p('The IPT recording sampled more frequently but covered fewer frequencies per frame. The equipment and software configurations differed. These observations do not establish an IPT limit of 51 tones or a universal frame rate for either mode.','这些记录中，IPT 帧间隔更短，每帧覆盖的频点更少。采集配置并不相同，不能把 51 个频点写成 IPT 的上限，也不能把这些帧率当成协议规定的固定值。'))}
- </div>`;
+ </div>
+ <div class="sources">${readingLink('widar',t('Doppler and direction','多普勒与方向'))}${readingLink('amphase',t('Amplitude and phase','幅值与相位'))}${readingLink('sampling',t('Sampling rate','采样率'))}</div>`;
 }
